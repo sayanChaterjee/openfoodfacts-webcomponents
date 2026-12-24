@@ -9,10 +9,12 @@ export const POPOVER = css`
   }
 
   .popover {
+    --popover-background: ${SAFE_DARKER_WHITE};
+    --popover-border: ${SAFE_GREY};
     position: absolute;
     z-index: 10;
-    background-color: ${SAFE_DARKER_WHITE};
-    border: 1px solid ${SAFE_GREY};
+    background-color: var(--popover-background);
+    border: 1px solid var(--popover-border);
     border-radius: 4px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     padding: 0.75rem;
@@ -39,13 +41,13 @@ export const POPOVER = css`
   }
 
   .popover::before {
-    border-bottom-color: ${SAFE_GREY};
+    border-bottom-color: var(--popover-border);
     border-width: 8px;
     margin-left: 0px;
   }
 
   .popover::after {
-    border-bottom-color: ${SAFE_DARKER_WHITE};
+    border-bottom-color: var(--popover-background);
     border-width: 7px;
     margin-left: 0px;
   }
@@ -78,12 +80,12 @@ export const POPOVER = css`
   }
 
   .popover.popover-top::before {
-    border-top-color: ${SAFE_GREY};
+    border-top-color: var(--popover-border);
     border-bottom-color: transparent;
   }
 
   .popover.popover-top::after {
-    border-top-color: ${SAFE_DARKER_WHITE};
+    border-top-color: var(--popover-background);
     border-bottom-color: transparent;
   }
 
@@ -105,7 +107,7 @@ export const POPOVER = css`
     top: 50%;
     bottom: auto;
     border-width: 8px 0 8px 8px;
-    border-color: transparent transparent transparent ${SAFE_GREY};
+    border-color: transparent transparent transparent var(--popover-border);
   }
 
   .popover.popover-right {
@@ -123,5 +125,13 @@ export const POPOVER = css`
 
   .popover .button {
     display: flex;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .popover {
+      --popover-background: #2a2a3a;
+      --popover-border: #555;
+      color: #e0e0e0;
+    }
   }
 `
